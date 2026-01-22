@@ -101,9 +101,26 @@ header::before {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('../assets/patterns/islamic-pattern.svg') repeat;
-    opacity: 0.15;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,0.05) 35px, rgba(255,255,255,0.05) 70px),
+        repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(255,255,255,0.03) 35px, rgba(255,255,255,0.03) 70px);
     pointer-events: none;
+}
+
+header::after {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    right: 5%;
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    opacity: 0.3;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
 }
 
 .logo {
@@ -165,16 +182,43 @@ nav a.active-page {
     overflow: hidden;
 }
 
+/* Visible Islamic geometric pattern - 8-pointed stars */
 .hero::before {
-    content: '';
+    content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧';
     position: absolute;
-    top: 0;
+    top: -20px;
     left: 0;
     right: 0;
-    bottom: 0;
-    background: url('../assets/patterns/islamic-pattern.svg') repeat;
-    opacity: 0.1;
+    bottom: -20px;
+    color: var(--accent-gold);
+    opacity: 0.08;
+    font-size: 3rem;
+    line-height: 4rem;
+    word-spacing: 2rem;
     pointer-events: none;
+    overflow: hidden;
+    white-space: normal;
+    text-align: center;
+    transform: rotate(-5deg);
+}
+
+/* Additional geometric diamond pattern */
+.hero::after {
+    content: '◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇';
+    position: absolute;
+    top: 0;
+    left: -50px;
+    right: -50px;
+    bottom: 0;
+    color: rgba(255, 255, 255, 0.05);
+    opacity: 0.5;
+    font-size: 2rem;
+    line-height: 3rem;
+    word-spacing: 3rem;
+    pointer-events: none;
+    white-space: normal;
+    text-align: center;
+    transform: rotate(5deg);
 }
 
 .hero-content {
@@ -218,37 +262,40 @@ nav a.active-page {
     font-size: 1.8rem;
     margin: var(--spacing-lg) auto;
     padding: var(--spacing-md) var(--spacing-lg);
-    border-top: 2px solid var(--accent-gold);
-    border-bottom: 2px solid var(--accent-gold);
+    border-top: 3px solid var(--accent-gold);
+    border-bottom: 3px solid var(--accent-gold);
     max-width: 700px;
     color: var(--light-gold);
     font-weight: 700;
     font-style: italic;
     line-height: 1.8;
     position: relative;
+    background: rgba(212, 175, 55, 0.05);
 }
 
-.hero-quote::before,
-.hero-quote::after {
-    content: '';
-    position: absolute;
-    width: 60px;
-    height: 30px;
-    background-image: url('../assets/patterns/border-ornament.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0.6;
-}
-
+/* Decorative star ornaments around quote */
 .hero-quote::before {
-    top: -15px;
-    right: -30px;
+    content: '✦ ✧ ✦';
+    position: absolute;
+    top: -20px;
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    opacity: 0.8;
+    letter-spacing: 1rem;
 }
 
 .hero-quote::after {
-    bottom: -15px;
-    left: -30px;
-    transform: rotate(180deg);
+    content: '✦ ✧ ✦';
+    position: absolute;
+    bottom: -20px;
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    opacity: 0.8;
+    letter-spacing: 1rem;
 }
 
 .hero-description {
@@ -273,6 +320,28 @@ main {
     box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
     margin-top: var(--spacing-md);
     position: relative;
+    border-top: 4px solid var(--accent-gold);
+}
+
+/* Decorative corner ornaments */
+.page-content::before {
+    content: '✦';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    opacity: 0.3;
+}
+
+.page-content::after {
+    content: '✦';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    opacity: 0.3;
 }
 
 /* Section Titles */
@@ -287,13 +356,25 @@ h1 {
 }
 
 h1::after {
-    content: '';
+    content: '✦ ✧ ✦';
     position: absolute;
-    bottom: -3px;
+    bottom: -12px;
     right: 0;
-    width: 150px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent-gold) 0%, transparent 100%);
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.5rem;
+    background: white;
+    padding: 0 10px;
+}
+
+h1::before {
+    content: '✦';
+    position: absolute;
+    top: 5px;
+    right: -5px;
+    font-size: 1rem;
+    color: var(--accent-gold);
+    opacity: 0.3;
 }
 
 h2 {
@@ -341,15 +422,28 @@ li {
     overflow: hidden;
 }
 
+/* Visible corner ornament with Islamic star */
 .card::before {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 2rem;
+    color: var(--accent-gold);
+    opacity: 0.15;
+}
+
+.card::after {
     content: '';
     position: absolute;
-    top: 0;
+    bottom: 0;
     right: 0;
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, var(--accent-gold) 0%, transparent 100%);
-    opacity: 0.1;
+    width: 80px;
+    height: 80px;
+    background: 
+        radial-gradient(circle at center, transparent 30%, var(--accent-gold) 30%, var(--accent-gold) 32%, transparent 32%),
+        radial-gradient(circle at center, transparent 50%, var(--accent-gold) 50%, var(--accent-gold) 52%, transparent 52%);
+    opacity: 0.05;
     border-radius: 0 10px 0 100%;
 }
 
@@ -357,6 +451,12 @@ li {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0,0,0,0.12);
     border-color: var(--accent-gold);
+}
+
+.card:hover::before {
+    opacity: 0.4;
+    transform: rotate(45deg) scale(1.2);
+    transition: all 0.3s ease;
 }
 
 .card h3 {
