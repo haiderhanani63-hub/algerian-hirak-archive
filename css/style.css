@@ -1,0 +1,564 @@
+/* ============================================
+   أرشيف الحراك الشعبي الجزائري
+   Algerian Hirak Archive - Enhanced Islamic Design
+   ============================================ */
+
+/* ========== FONTS ========== */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+/* ========== CSS VARIABLES ========== */
+:root {
+    /* Islamic Algerian Color Palette */
+    --primary-green: #0d5e3a;
+    --light-green: #1a5f23;
+    --accent-gold: #d4af37;
+    --light-gold: #ffd54f;
+    --warning-yellow: #ffc107;
+    
+    /* Neutrals */
+    --off-white: #f8f9fa;
+    --sand: #e8dcc8;
+    --white: #ffffff;
+    --dark-gray: #2c2c2c;
+    --text-gray: #333;
+    --light-gray: #e0e0e0;
+    
+    /* Typography */
+    --font-arabic-body: 'Cairo', sans-serif;
+    --font-arabic-elegant: 'Amiri', serif;
+    --font-arabic-display: 'Scheherazade New', serif;
+    
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 20px;
+    --spacing-lg: 30px;
+    --spacing-xl: 50px;
+    
+    /* Borders */
+    --border-radius: 12px;
+    --border-radius-sm: 6px;
+}
+
+/* ========== GLOBAL STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-arabic-body);
+    background-color: var(--off-white);
+    color: var(--text-gray);
+    line-height: 1.8;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ========== DISCLAIMER BANNER ========== */
+.disclaimer {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+    border-bottom: 3px solid var(--warning-yellow);
+    padding: var(--spacing-sm) 0;
+    text-align: center;
+    font-weight: 600;
+    color: #856404;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.disclaimer i {
+    margin-left: 8px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ========== HEADER ========== */
+header {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+    color: white;
+    padding: var(--spacing-md) 0;
+    box-shadow: 0 4px 20px rgba(13, 94, 58, 0.3);
+    position: relative;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('../assets/patterns/islamic-pattern.svg') repeat;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.logo {
+    font-family: var(--font-arabic-elegant);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+    position: relative;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.logo span {
+    color: var(--light-gold);
+    font-weight: 700;
+}
+
+/* Navigation */
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 5px;
+    position: relative;
+}
+
+nav li {
+    margin: 0 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: block;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+nav a:hover,
+nav a.active-page {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    background: linear-gradient(135deg, var(--primary-green) 0%, #0a4d2e 100%);
+    position: relative;
+    padding: var(--spacing-xl) 0;
+    margin-top: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 40px rgba(13, 94, 58, 0.3);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('../assets/patterns/islamic-pattern.svg') repeat;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+.hero-title {
+    font-family: var(--font-arabic-display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    line-height: 1.3;
+    color: white;
+}
+
+.hero-title span {
+    color: var(--accent-gold);
+    display: block;
+    font-size: 2.8rem;
+    margin-top: var(--spacing-sm);
+}
+
+.hero-subtitle {
+    font-family: var(--font-arabic-elegant);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--sand);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.hero-quote {
+    font-family: var(--font-arabic-elegant);
+    font-size: 1.8rem;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-top: 2px solid var(--accent-gold);
+    border-bottom: 2px solid var(--accent-gold);
+    max-width: 700px;
+    color: var(--light-gold);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.8;
+    position: relative;
+}
+
+.hero-quote::before,
+.hero-quote::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background-image: url('../assets/patterns/border-ornament.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+}
+
+.hero-quote::before {
+    top: -15px;
+    right: -30px;
+}
+
+.hero-quote::after {
+    bottom: -15px;
+    left: -30px;
+    transform: rotate(180deg);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    margin-top: var(--spacing-md);
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========== MAIN CONTENT ========== */
+main {
+    padding: var(--spacing-lg) 0 var(--spacing-xl);
+    min-height: 70vh;
+}
+
+.page-content {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    margin-top: var(--spacing-md);
+    position: relative;
+}
+
+/* Section Titles */
+h1 {
+    font-family: var(--font-arabic-elegant);
+    color: var(--primary-green);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--light-gray);
+    font-size: 2.2rem;
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    right: 0;
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-gold) 0%, transparent 100%);
+}
+
+h2 {
+    font-family: var(--font-arabic-elegant);
+    color: var(--light-green);
+    margin: 25px 0 15px;
+    font-size: 1.8rem;
+}
+
+h3 {
+    color: #388e3c;
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+    font-size: 1.4rem;
+}
+
+p {
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+ul, ol {
+    margin-right: 25px;
+    margin-bottom: var(--spacing-md);
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+/* ========== CARD SYSTEM ========== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: 25px;
+}
+
+.card {
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    padding: var(--spacing-md);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--accent-gold) 0%, transparent 100%);
+    opacity: 0.1;
+    border-radius: 0 10px 0 100%;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-color: var(--accent-gold);
+}
+
+.card h3 {
+    font-family: var(--font-arabic-body);
+    color: var(--primary-green);
+}
+
+.event-date {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: var(--primary-green);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+    border: 1px solid rgba(13, 94, 58, 0.2);
+}
+
+/* ========== STATISTICS ========== */
+.stats {
+    background: linear-gradient(135deg, #f0f7f0 0%, #e8f5e9 100%);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    margin-top: 40px;
+    border: 1px solid rgba(13, 94, 58, 0.1);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    text-align: center;
+}
+
+.stats-grid div {
+    background: white;
+    padding: var(--spacing-md);
+    border-radius: 10px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.stats-grid div:hover {
+    transform: scale(1.05);
+}
+
+.stats-grid span {
+    display: block;
+    font-size: 1rem;
+    color: #666;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--light-green) 0%, var(--primary-green) 100%);
+    color: white;
+    padding: 12px 25px;
+    border-radius: var(--border-radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+    box-shadow: 0 4px 10px rgba(13, 94, 58, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(13, 94, 58, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+}
+
+.btn i {
+    margin-left: 8px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background: linear-gradient(135deg, var(--dark-gray) 0%, #1a1a1a 100%);
+    color: #e0e0e0;
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--accent-gold) 50%, 
+        transparent 100%);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-links a {
+    color: #b0e0b0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #aaa;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid #444;
+    margin-top: var(--spacing-md);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .hero-title span {
+        font-size: 1.8rem;
+    }
+    
+    .hero-quote {
+        font-size: 1.3rem;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    nav a {
+        width: 90%;
+        text-align: center;
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-content {
+        padding: var(--spacing-md);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========== SMOOTH ANIMATIONS ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-content {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* ========== ACCESSIBILITY ========== */
+a:focus,
+button:focus {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+}

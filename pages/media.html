@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوسائط المتعددة - أرشيف الحراك الشعبي الجزائري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .gallery-item {
+            background: #eee;
+            height: 200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            transition: transform 0.3s;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .video-item {
+            background: #333;
+            height: 200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- التنبيه العلوي -->
+    <div class="disclaimer container">
+        <i class="fas fa-exclamation-circle"></i> منصة توثيقية مستقلة. لا تمثل أي قيادة سياسية ولا تتبنى أي خطاب تحريضي.
+    </div>
+
+    <!-- الهيدر مع القائمة -->
+    <header>
+        <div class="container">
+            <div class="logo">أرشيف <span>الحراك الشعبي الجزائري</span></div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> ما هو الحراك؟</a></li>
+                    <li><a href="timeline.html"><i class="fas fa-calendar-alt"></i> الأرشيف الزمني</a></li>
+                    <li><a href="articles.html"><i class="fas fa-newspaper"></i> المقالات</a></li>
+                    <li><a href="testimonials.html"><i class="fas fa-comments"></i> شهادات ميدانية</a></li>
+                    <li><a href="media.html" class="active-page"><i class="fas fa-photo-video"></i> الوسائط</a></li>
+                    <li><a href="academic.html"><i class="fas fa-graduation-cap"></i> القسم الأكاديمي</a></li>
+                    <li><a href="ethics.html"><i class="fas fa-handshake"></i> الميثاق الأخلاقي</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="container">
+        <section class="page-content">
+            <h1><i class="fas fa-photo-video"></i> الوسائط المتعددة</h1>
+            <p>معارض للصور والفيديوهات والملصقات التي توثق أيام الحراك. يتم طمس الوجوه عند عدم الحصول على الترخيص، احتراماً للخصوصية.</p>
+            
+            <h2><i class="fas fa-images"></i> معرض الصور</h2>
+            <p>صور توثيقية من مختلف المدن الجزائرية خلال أيام الجمعة من الحراك.</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">صورة: مسيرة 22 فبراير 2019</div>
+                <div class="gallery-item">صورة: لافتات إبداعية</div>
+                <div class="gallery-item">صورة: مشاركة نسائية</div>
+                <div class="gallery-item">صورة: تنظيف الميدان بعد المسيرة</div>
+                <div class="gallery-item">صورة: شباب يرفعون علم الجزائر</div>
+                <div class="gallery-item">صورة: عائلات تشارك في المسيرة</div>
+            </div>
+            
+            <h2><i class="fas fa-video"></i> أرشيف الفيديو</h2>
+            <p>مقاطع فيديو قصيرة تظهر سلمية المسيرات وتنوع المشاركين.</p>
+            
+            <div class="video-grid">
+                <div class="video-item">فيديو: الجمعة الأولى للحراك</div>
+                <div class="video-item">فيديو: مسيرات وهران</div>
+                <div class="video-item">فيديو: مشاركة الفنانين</div>
+            </div>
+            
+            <h2><i class="fas fa-palette"></i> الملصقات واللافتات</h2>
+            <p>مجموعة من اللافتات الإبداعية التي صممها المشاركون في الحراك.</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">لافتة: "لا للعهدة الخامسة"</div>
+                <div class="gallery-item">لافتة: "دولة مدنية"</div>
+                <div class="gallery-item">لافتة: "شعب يريد"</div>
+                <div class="gallery-item">لافتة: إبداعات فنية</div>
+            </div>
+            
+            <div class="card" style="background:#f0f7f0; margin-top:30px;">
+                <h3><i class="fas fa-user-shield"></i> احترام الخصوصية</h3>
+                <p>نلتزم بمعايير أخلاقية صارمة في نشر المواد البصرية:</p>
+                <ul>
+                    <li>طمس الوجوه عند عدم وجود ترخيص واضح للنشر.</li>
+                    <li>عدم نشر صور الأطفال بوضوح أو بدون موافقة أولياء الأمور.</li>
+                    <li>حذف البيانات الشخصية الواضحة في الصور (أرقام هواتف، عناوين).</li>
+                    <li>إتاحة خيار طلب حذف الصور لأصحابها.</li>
+                </ul>
+            </div>
+            
+            <div style="background:#e8f4fd; padding:20px; border-radius:10px; margin-top:30px;">
+                <h3><i class="fas fa-upload"></i> المساهمة بمواد بصرية</h3>
+                <p>إذا كنت تملك صوراً أو فيديوهات توثيقية للحراك وترغب في مشاركتها مع الأرشيف، يمكنك <a href="contact.html">إرسالها إلينا</a>. نضمن:</p>
+                <ul>
+                    <li>الإشارة إلى مصدر الصورة إذا رغبت</li>
+                    <li>حماية هوية الأشخاص إذا طلبت</li>
+                    <li>استخدام المواد للأغراض التوثيقية فقط</li>
+                </ul>
+                <a href="contact.html" class="btn"><i class="fas fa-upload"></i> رفع مواد توثيقية</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="../index.html">الرئيسية</a>
+                <a href="ethics.html">الميثاق الأخلاقي</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <p>منصة "أرشيف الحراك الشعبي الجزائري" - مبادرة توثيقية مستقلة</p>
+            <div class="copyright">
+                © 2023 أرشيف الحراك الشعبي الجزائري. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

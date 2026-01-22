@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - أرشيف الحراك الشعبي الجزائري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- التنبيه العلوي -->
+    <div class="disclaimer container">
+        <i class="fas fa-exclamation-circle"></i> منصة توثيقية مستقلة. لا تمثل أي قيادة سياسية ولا تتبنى أي خطاب تحريضي.
+    </div>
+
+    <!-- الهيدر مع القائمة -->
+    <header>
+        <div class="container">
+            <div class="logo">أرشيف <span>الحراك الشعبي الجزائري</span></div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> ما هو الحراك؟</a></li>
+                    <li><a href="timeline.html"><i class="fas fa-calendar-alt"></i> الأرشيف الزمني</a></li>
+                    <li><a href="articles.html"><i class="fas fa-newspaper"></i> المقالات</a></li>
+                    <li><a href="testimonials.html"><i class="fas fa-comments"></i> شهادات ميدانية</a></li>
+                    <li><a href="media.html"><i class="fas fa-photo-video"></i> الوسائط</a></li>
+                    <li><a href="academic.html"><i class="fas fa-graduation-cap"></i> القسم الأكاديمي</a></li>
+                    <li><a href="ethics.html"><i class="fas fa-handshake"></i> الميثاق الأخلاقي</a></li>
+                    <li><a href="contact.html" class="active-page"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="container">
+        <section class="page-content">
+            <h1><i class="fas fa-envelope"></i> تواصل معنا</h1>
+            <p>نرحب بملاحظاتكم، اقتراحاتكم، والمواد التوثيقية التي ترغبون في مشاركتها. نعد بالرد في غضون 3-5 أيام عمل.</p>
+            
+            <div class="card">
+                <h3><i class="fas fa-envelope"></i> نموذج المراسلة</h3>
+                <form id="contactForm" style="margin-top:15px;">
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:bold;">اسمك (اختياري)</label>
+                        <input type="text" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem;">
+                    </div>
+                    
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:bold;">بريدك الإلكتروني (مطلوب للرد)</label>
+                        <input type="email" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem;">
+                    </div>
+                    
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:bold;">نوع الرسالة</label>
+                        <select id="messageType" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem;">
+                            <option value="suggestion">اقتراح تحسين للموقع</option>
+                            <option value="media">إرسال مواد توثيقية (صور/فيديو)</option>
+                            <option value="correction">تصحيح معلومات</option>
+                            <option value="testimonial">شهادة ميدانية</option>
+                            <option value="research">مشاركة بحث أكاديمي</option>
+                            <option value="violation">إبلاغ عن مخالفة أخلاقية</option>
+                            <option value="general">استفسار عام</option>
+                        </select>
+                    </div>
+                    
+                    <div id="fileUpload" style="margin-bottom:15px; display:none;">
+                        <label style="display:block; margin-bottom:5px; font-weight:bold;">رفع ملفات (اختياري)</label>
+                        <input type="file" multiple style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem;">
+                        <small style="color:#666;">يمكن رفع صور (JPG, PNG) أو مستندات (PDF) بحجم لا يتجاوز 10MB</small>
+                    </div>
+                    
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:bold;">نص الرسالة</label>
+                        <textarea id="messageText" rows="6" required style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem;"></textarea>
+                    </div>
+                    
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px;">
+                            <input type="checkbox" required>
+                            أوافق على <a href="ethics.html">الميثاق الأخلاقي</a> للمنصة
+                        </label>
+                    </div>
+                    
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px;">
+                            <input type="checkbox">
+                            أرغب في النشر باسم مستعار (للشهادات الميدانية)
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+                </form>
+                <p id="formMessage" style="margin-top:15px; display:none; padding:10px; background:#d4edda; color:#155724; border-radius:6px; text-align:center;">
+                    <i class="fas fa-check-circle"></i> شكراً لرسالتك! سنرد عليك في أقرب وقت ممكن.
+                </p>
+            </div>
+            
+            <div class="card" style="margin-top:20px; background:#f0f7ff;">
+                <h3><i class="fas fa-shield-alt"></i> سياسة التعامل مع المواد الواردة</h3>
+                <ul>
+                    <li>المواد المرسلة (صور، فيديوهات، مستندات) تخضع لمراجعة فريق المحررين قبل النشر.</li>
+                    <li>نحترم رغبة المرسل في النشر باسم مستعار أو حذف بياناته الشخصية.</li>
+                    <li>لا نضمن نشر كل المواد الواردة، بل نختار ما يتوافق مع معايير المنصة وميثاقها الأخلاقي.</li>
+                    <li>نحتفظ بحق تحرير المواد المرسلة لضمان الحياد والسلامة (طمس الوجوه، حذف البيانات الحساسة).</li>
+                    <li>يمكن للمرسل طلب حذف مواده لاحقاً عبر نفس البريد الإلكتروني.</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="margin-top:20px;">
+                <h3><i class="fas fa-clock"></i> أوقات الاستجابة</h3>
+                <ul>
+                    <li><strong>الشهادات الميدانية والمواد التوثيقية:</strong> 5-7 أيام عمل للمراجعة.</li>
+                    <li><strong>تصحيحات المعلومات:</strong> 48 ساعة للتحقق والتصحيح.</li>
+                    <li><strong>الإبلاغ عن مخالفات:</strong> 72 ساعة للتحقيق والرد.</li>
+                    <li><strong>الاستفسارات العامة:</strong> 3 أيام عمل.</li>
+                </ul>
+                <p><em>ملاحظة: لا نرد على الرسائل المجهولة أو التي تحتوي على شتائم أو تحريض.</em></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="../index.html">الرئيسية</a>
+                <a href="about.html">ما هو الحراك؟</a>
+                <a href="ethics.html">الميثاق الأخلاقي</a>
+            </div>
+            <p>منصة "أرشيف الحراك الشعبي الجزائري" - مبادرة توثيقية مستقلة</p>
+            <div class="copyright">
+                © 2023 أرشيف الحراك الشعبي الجزائري. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // عرض/إخفاء حقل رفع الملفات حسب نوع الرسالة
+        document.getElementById('messageType').addEventListener('change', function() {
+            const fileUpload = document.getElementById('fileUpload');
+            const selectedType = this.value;
+            
+            if (selectedType === 'media' || selectedType === 'research' || selectedType === 'testimonial') {
+                fileUpload.style.display = 'block';
+            } else {
+                fileUpload.style.display = 'none';
+            }
+        });
+        
+        // إرسال النموذج
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('formMessage');
+            formMessage.style.display = 'block';
+            
+            // مسح النموذج
+            this.reset();
+            
+            // إخفاء رسالة النجاح بعد 5 ثوان
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+            
+            return false;
+        });
+    </script>
+</body>
+</html>
