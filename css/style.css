@@ -619,50 +619,329 @@ footer::before {
     margin-top: var(--spacing-md);
 }
 
+/* ========== MOBILE NAVIGATION ========== */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 10px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+    color: var(--accent-gold);
+    transform: scale(1.1);
+}
+
+.mobile-menu-close {
+    display: none;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1003;
+}
+
+/* Mobile menu overlay */
+.mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+}
+
+/* Mobile drawer (slides from right for RTL) */
+.mobile-nav-drawer {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background: linear-gradient(180deg, var(--primary-green) 0%, var(--light-green) 100%);
+    z-index: 1002;
+    transition: right 0.4s ease;
+    overflow-y: auto;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+}
+
+.mobile-nav-drawer.active {
+    right: 0;
+}
+
+.mobile-nav-drawer nav {
+    padding: 80px 20px 30px;
+}
+
+.mobile-nav-drawer nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.mobile-nav-drawer nav a {
+    width: 100%;
+    text-align: right;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.mobile-nav-drawer nav a i {
+    margin-left: 12px;
+}
+
 /* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablet and Mobile (≤ 768px) */
 @media (max-width: 768px) {
+    /* Enable mobile navigation */
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .mobile-menu-overlay,
+    .mobile-nav-drawer {
+        display: block;
+    }
+    
+    .mobile-menu-close {
+        display: block;
+    }
+    
+    /* Hide desktop navigation */
+    header nav {
+        display: none;
+    }
+    
+    /* Disclaimer optimization */
+    .disclaimer {
+        padding: 10px 0;
+        font-size: 0.85rem;
+    }
+    
+    /* Header optimization */
+    header {
+        padding: 15px 0;
+        position: relative;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+        padding: 0 60px;
+    }
+    
+    /* Hero section mobile optimization */
+    .hero {
+        padding: 40px 0 45px;
+        margin-top: 15px;
+    }
+    
+    .hero-content {
+        padding: var(--spacing-md) var(--spacing-sm) var(--spacing-lg);
+    }
+    
     .hero-title {
-        font-size: 2.2rem;
+        font-size: 2rem;
+        margin-bottom: var(--spacing-sm);
     }
     
     .hero-title span {
-        font-size: 1.8rem;
+        font-size: 1.6rem;
+        margin-top: 8px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: var(--spacing-md);
     }
     
     .hero-quote {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
         padding: var(--spacing-sm) var(--spacing-md);
+        margin: var(--spacing-md) auto;
     }
     
-    nav ul {
+    .hero-quote::before,
+    .hero-quote::after {
+        font-size: 0.9rem;
+        letter-spacing: 0.5rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+        margin-top: var(--spacing-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .hero-cta {
+        margin-top: var(--spacing-md);
         flex-direction: column;
-        align-items: center;
         gap: 10px;
     }
     
-    nav a {
-        width: 90%;
-        text-align: center;
+    .hero-cta .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    /* Reduce pattern visibility on mobile */
+    .hero::before {
+        opacity: 0.04;
+        font-size: 2.5rem;
+    }
+    
+    .hero::after {
+        opacity: 0.3;
+        font-size: 1.5rem;
+    }
+    
+    /* Content optimization */
+    .page-content {
+        padding: var(--spacing-md);
+        margin-top: 15px;
     }
     
     .card-grid {
         grid-template-columns: 1fr;
-    }
-    
-    .page-content {
-        padding: var(--spacing-md);
+        gap: 15px;
     }
     
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
     
+    .stats-grid div {
+        padding: 15px;
+        font-size: 2rem;
+    }
+    
+    /* Typography scaling */
     h1 {
         font-size: 1.8rem;
+        padding-bottom: 12px;
     }
     
     h2 {
         font-size: 1.5rem;
+        margin: 20px 0 12px;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+    
+    /* Footer optimization */
+    footer {
+        padding: var(--spacing-md) 0 var(--spacing-sm);
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* Small Mobile (≤ 480px) */
+@media (max-width: 480px) {
+    .disclaimer {
+        font-size: 0.8rem;
+        padding: 8px 0;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+        padding: 0 50px;
+    }
+    
+    .mobile-menu-toggle {
+        font-size: 1.6rem;
+        top: 15px;
+        left: 15px;
+    }
+    
+    .hero {
+        padding: 30px 0 35px;
+    }
+    
+    .hero-title {
+        font-size: 1.7rem;
+    }
+    
+    .hero-title span {
+        font-size: 1.4rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-quote {
+        font-size: 1.1rem;
+        padding: var(--spacing-sm);
+    }
+    
+    .hero-description {
+        font-size: 0.95rem;
+    }
+    
+    .hero-cta .btn {
+        padding: 11px 20px;
+        font-size: 1rem;
+    }
+    
+    .page-content {
+        padding: var(--spacing-sm);
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    .stats-grid div {
+        font-size: 1.8rem;
+        padding: 12px;
+    }
+    
+    .mobile-nav-drawer {
+        width: 85%;
     }
 }
 
