@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Navigation Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        button {
+            background: #0d5e3a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Mobile Navigation Tests</h1>
+        <p>هذه الصفحة تختبر القائمة المتنقلة على الأجهزة المحمولة</p>
+        
+        <button onclick="runTests()">تشغيل الاختبارات</button>
+        <button onclick="window.location.href='index.html'">العودة للصفحة الرئيسية</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function runTests() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<h2>نتائج الاختبار:</h2>';
+            
+            // Test 1: Check if viewport is mobile
+            const isMobile = window.innerWidth <= 768;
+            addResult(results, `1. العرض الحالي: ${window.innerWidth}px`, 
+                      isMobile ? 'pass' : 'fail',
+                      isMobile ? 'العرض مناسب للاختبار المتنقل' : 'استخدم نافذة أصغر (≤768px)');
+            
+            // Test 2: Check if elements exist in main page
+            fetch('index.html')
+                .then(response => response.text())
+                .then(html => {
+                    const hasToggle = html.includes('mobile-menu-toggle');
+                    const hasOverlay = html.includes('mobile-menu-overlay');
+                    const hasDrawer = html.includes('mobile-nav-drawer');
+                    const hasClose = html.includes('mobile-menu-close');
+                    
+                    addResult(results, '2. زر الهامبرغر (☰)', 
+                              hasToggle ? 'pass' : 'fail',
+                              hasToggle ? 'موجود في HTML' : 'غير موجود');
+                    
+                    addResult(results, '3. الطبقة المعتمة (overlay)', 
+                              hasOverlay ? 'pass' : 'fail',
+                              hasOverlay ? 'موجود في HTML' : 'غير موجود');
+                    
+                    addResult(results, '4. الدرج المتحرك (drawer)', 
+                              hasDrawer ? 'pass' : 'fail',
+                              hasDrawer ? 'موجود في HTML' : 'غير موجود');
+                    
+                    addResult(results, '5. زر الإغلاق (✕)', 
+                              hasClose ? 'pass' : 'fail',
+                              hasClose ? 'موجود في HTML' : 'غير موجود');
+                });
+            
+            // Test 3: Check if CSS file has mobile rules
+            fetch('css/style.css')
+                .then(response => response.text())
+                .then(css => {
+                    const hasMobileQuery = css.includes('@media (max-width: 768px)');
+                    const hasDrawerCSS = css.includes('.mobile-nav-drawer');
+                    const hasActiveState = css.includes('.mobile-nav-drawer.active');
+                    
+                    addResult(results, '6. قواعد CSS للموبايل (@media)', 
+                              hasMobileQuery ? 'pass' : 'fail',
+                              hasMobileQuery ? 'موجودة' : 'غير موجودة');
+                    
+                    addResult(results, '7. تنسيقات الدرج (CSS)', 
+                              hasDrawerCSS ? 'pass' : 'fail',
+                              hasDrawerCSS ? 'موجودة' : 'غير موجودة');
+                    
+                    addResult(results, '8. حالة النشاط (.active)', 
+                              hasActiveState ? 'pass' : 'fail',
+                              hasActiveState ? 'موجودة' : 'غير موجودة');
+                });
+            
+            // Test 4: Check if JS file has navigation functions
+            fetch('js/script.js')
+                .then(response => response.text())
+                .then(js => {
+                    const hasInitFunction = js.includes('initMobileNavigation');
+                    const hasOpenFunction = js.includes('openMobileMenu');
+                    const hasCloseFunction = js.includes('closeMobileMenu');
+                    const hasEventListeners = js.includes('addEventListener');
+                    
+                    addResult(results, '9. دالة التهيئة (initMobileNavigation)', 
+                              hasInitFunction ? 'pass' : 'fail',
+                              hasInitFunction ? 'موجودة' : 'غير موجودة');
+                    
+                    addResult(results, '10. دالة الفتح (openMobileMenu)', 
+                              hasOpenFunction ? 'pass' : 'fail',
+                              hasOpenFunction ? 'موجودة' : 'غير موجودة');
+                    
+                    addResult(results, '11. دالة الإغلاق (closeMobileMenu)', 
+                              hasCloseFunction ? 'pass' : 'fail',
+                              hasCloseFunction ? 'موجودة' : 'غير موجودة');
+                    
+                    addResult(results, '12. مستمعو الأحداث (Event Listeners)', 
+                              hasEventListeners ? 'pass' : 'fail',
+                              hasEventListeners ? 'موجودة' : 'غير موجودة');
+                });
+            
+            // Test 5: Instructions
+            results.innerHTML += `
+                <div class="test-container" style="margin-top: 20px;">
+                    <h3>📱 التعليمات للاختبار اليدوي:</h3>
+                    <ol style="text-align: right; line-height: 2;">
+                        <li>افتح هذه الصفحة على جهاز محمول أو استخدم أدوات المطور (F12)</li>
+                        <li>اضغط على أيقونة الجهاز المحمول في Chrome DevTools</li>
+                        <li>اختر جهاز (مثل iPhone أو Galaxy)</li>
+                        <li>ارجع للصفحة الرئيسية (index.html)</li>
+                        <li>يجب أن ترى زر ☰ في الأعلى على اليسار</li>
+                        <li>اضغط على ☰ - يجب أن ينفتح الدرج من اليمين</li>
+                        <li>اضغط على ✕ أو خارج القائمة - يجب أن تُغلق</li>
+                    </ol>
+                    <p><strong>ملاحظة:</strong> القائمة المكتبية يجب أن تكون مخفية تماماً على الأجهزة المحمولة</p>
+                </div>
+            `;
+        }
+        
+        function addResult(container, test, status, message) {
+            const div = document.createElement('div');
+            div.className = `test-result ${status}`;
+            div.innerHTML = `<strong>${test}:</strong> ${message}`;
+            container.appendChild(div);
+        }
+    </script>
+</body>
+</html>

@@ -57,7 +57,7 @@
     <header>
         <div class="container">
             <!-- Mobile menu toggle button -->
-            <button class="mobile-menu-toggle" aria-label="فتح القائمة">
+            <button class="mobile-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-nav-drawer" type="button">
                 <i class="fas fa-bars"></i>
             </button>
         <div class="container">
@@ -80,8 +80,8 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-menu-overlay"></div>
-    <div class="mobile-nav-drawer">
-        <button class="mobile-menu-close" aria-label="إغلاق القائمة">
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true" role="navigation" aria-label="قائمة التنقل الرئيسية">
+        <button class="mobile-menu-close" aria-label="إغلاق القائمة" type="button">
             <i class="fas fa-times"></i>
         </button>
         <nav>

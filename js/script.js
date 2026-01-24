@@ -7,45 +7,77 @@ function initMobileNavigation() {
     const mobileOverlay = document.querySelector('.mobile-menu-overlay');
     const mobileDrawer = document.querySelector('.mobile-nav-drawer');
     
-    if (!mobileToggle || !mobileDrawer) return;
+    if (!mobileToggle || !mobileDrawer) {
+        console.warn('Mobile navigation elements not found');
+        return;
+    }
     
     // Open mobile menu
     function openMobileMenu() {
+        console.log('Opening mobile menu');
         mobileOverlay.classList.add('active');
         mobileDrawer.classList.add('active');
         document.body.style.overflow = 'hidden';
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
     }
     
     // Close mobile menu
     function closeMobileMenu() {
+        console.log('Closing mobile menu');
         mobileOverlay.classList.remove('active');
         mobileDrawer.classList.remove('active');
         document.body.style.overflow = '';
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
     }
     
     // Event listeners
-    mobileToggle.addEventListener('click', openMobileMenu);
+    mobileToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Hamburger clicked');
+        openMobileMenu();
+    });
     
     if (mobileClose) {
-        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileClose.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Close button clicked');
+            closeMobileMenu();
+        });
     }
     
     if (mobileOverlay) {
-        mobileOverlay.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', function(e) {
+            console.log('Overlay clicked');
+            closeMobileMenu();
+        });
     }
     
     // Close menu when clicking a link
     const mobileLinks = mobileDrawer.querySelectorAll('a');
     mobileLinks.forEach(link => {
-        link.addEventListener('click', closeMobileMenu);
+        link.addEventListener('click', function() {
+            console.log('Menu link clicked');
+            closeMobileMenu();
+        });
     });
     
     // Close menu on escape key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && mobileDrawer.classList.contains('active')) {
+            console.log('Escape key pressed');
             closeMobileMenu();
         }
     });
+    
+    // Initialize aria attributes
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.setAttribute('aria-controls', 'mobile-nav-drawer');
+    mobileDrawer.setAttribute('id', 'mobile-nav-drawer');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    
+    console.log('Mobile navigation initialized successfully');
 }
 
 // دالة محاكاة إرسال النموذج (لصفحة التواصل)
