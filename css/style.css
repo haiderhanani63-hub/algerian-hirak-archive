@@ -341,6 +341,10 @@ main {
 
 .page-content {
     background: white;
+    background-image: url('../assets/patterns/inner-page-pattern.svg');
+    background-size: 200px 200px;
+    background-repeat: repeat;
+    background-position: center;
     border-radius: var(--border-radius);
     padding: var(--spacing-lg);
     box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
@@ -408,6 +412,23 @@ h2 {
     color: var(--light-green);
     margin: 25px 0 15px;
     font-size: 1.8rem;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, 
+        rgba(13, 94, 58, 0.03) 0%, 
+        rgba(13, 94, 58, 0.01) 100%);
+    border-right: 3px solid var(--accent-gold);
+    position: relative;
+}
+
+h2::before {
+    content: '✦';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    opacity: 0.4;
 }
 
 h3 {
@@ -572,6 +593,12 @@ li {
 /* ========== FOOTER ========== */
 footer {
     background: linear-gradient(135deg, var(--dark-gray) 0%, #1a1a1a 100%);
+    background-image: 
+        linear-gradient(135deg, var(--dark-gray) 0%, #1a1a1a 100%),
+        url('../assets/patterns/footer-pattern.svg');
+    background-size: auto, 150px 150px;
+    background-repeat: no-repeat, repeat;
+    background-position: center, center;
     color: #e0e0e0;
     padding: var(--spacing-lg) 0 var(--spacing-md);
     text-align: center;
