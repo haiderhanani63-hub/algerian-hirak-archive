@@ -64,13 +64,15 @@ const translations = {
         // Hero section
         heroTitle: "Archive of",
         heroTitleSpan: "Algerian Hirak",
-        heroTagline: "Preserving the collective memory of the peaceful Hirak (2019-2020)",
-        heroQuote: "\"Indeed, Allah will not change the condition of a people until they change what is in themselves\"",
-        heroQuoteRef: "Quran, Surah Ar-Ra'd, Verse 11",
+        heroTagline: "Preserving collective memory for future generations",
+        heroQuote: "\"Indeed, Allah commands justice and good conduct\"",
+        heroDescription: "An independent documentation platform dedicated to preserving the history of the peaceful popular movement<br>that Algeria witnessed from February 2019 to March 2020, with objectivity and neutrality, away from political exploitation",
         
         // Buttons
         btnExplore: "Explore Archive",
         btnContribute: "Contribute to Archive",
+        btnTimeline: "Browse Timeline Archive",
+        btnSections: "Explore Sections",
         
         // Footer
         footerPlatform: "\"Algerian Hirak Archive\" Platform - An independent documentation initiative",
@@ -206,23 +208,30 @@ function updateHeroSection(trans) {
         }
     }
     
-    // Hero tagline
-    const heroTagline = document.querySelector('.hero-tagline');
-    if (heroTagline) heroTagline.textContent = trans.heroTagline;
+    // Hero subtitle (was heroTagline)
+    const heroSubtitle = document.querySelector('.hero-subtitle');
+    if (heroSubtitle) heroSubtitle.textContent = trans.heroTagline;
     
-    // Hero quote
-    const heroQuote = document.querySelector('.hero-quote q');
+    // Hero quote (direct text, no <q> tag)
+    const heroQuote = document.querySelector('.hero-quote');
     if (heroQuote) heroQuote.textContent = trans.heroQuote;
     
-    const heroQuoteRef = document.querySelector('.hero-quote cite');
-    if (heroQuoteRef) heroQuoteRef.textContent = trans.heroQuoteRef;
+    // Hero description
+    const heroDescription = document.querySelector('.hero-description');
+    if (heroDescription && trans.heroDescription) {
+        heroDescription.innerHTML = trans.heroDescription;
+    }
 }
 
 function updateButtons(trans) {
-    const buttons = document.querySelectorAll('.hero-buttons .btn');
-    if (buttons.length >= 2) {
-        buttons[0].innerHTML = `<i class="fas fa-archive"></i> ${trans.btnExplore}`;
-        buttons[1].innerHTML = `<i class="fas fa-plus-circle"></i> ${trans.btnContribute}`;
+    // Update hero CTA buttons
+    const heroCta = document.querySelector('.hero-cta');
+    if (heroCta) {
+        const buttons = heroCta.querySelectorAll('.btn');
+        if (buttons.length >= 2) {
+            buttons[0].innerHTML = `<i class="fas fa-calendar-alt"></i> ${trans.btnTimeline || trans.btnExplore}`;
+            buttons[1].innerHTML = `<i class="fas fa-th-large"></i> ${trans.btnSections || trans.btnContribute}`;
+        }
     }
 }
 
