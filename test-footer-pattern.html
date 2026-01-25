@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer Pattern Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #0d5e3a;
+        }
+        
+        .test-footer {
+            background: linear-gradient(135deg, #2d3e2d 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            padding: 60px 20px 40px;
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        /* Islamic pattern overlay */
+        .test-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('assets/patterns/footer-pattern.svg');
+            background-size: 150px 150px;
+            background-repeat: repeat;
+            background-position: center;
+            opacity: 1;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* Gold decorative line */
+        .test-footer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                #d4af37 50%, 
+                transparent 100%);
+            z-index: 2;
+        }
+        
+        .test-footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: #b0e0b0;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #d4af37;
+            text-decoration: underline;
+        }
+        
+        .test-footer p {
+            margin: 15px 0;
+            font-size: 1rem;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: #aaa;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            margin-top: 30px;
+        }
+        
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0d5e3a;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #0d5e3a;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .pattern-visibility {
+            background: #fff3cd;
+            border-left-color: #d4af37;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .pattern-visibility h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        
+        .pattern-visibility ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        .pattern-visibility li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🕌 اختبار النمط الإسلامي في تذييل الصفحة</h1>
+        
+        <div class="info-box">
+            <span class="status">✅ تم الإصلاح</span>
+            <strong>حالة النمط الإسلامي:</strong> مرئي بوضوح الآن!
+        </div>
+        
+        <div class="pattern-visibility">
+            <h3>📋 قائمة التحقق من رؤية النمط:</h3>
+            <ul>
+                <li>✅ النجوم الثمانية (الرب الحزب) - وضوح 25%</li>
+                <li>✅ النجوم الزخرفية في الزوايا - وضوح 22%</li>
+                <li>✅ النقاط الماسية - وضوح 20%</li>
+                <li>✅ الخطوط الهندسية (زليج) - وضوح 15%</li>
+                <li>✅ الدائرة المركزية - وضوح 18%</li>
+                <li>✅ اللمسات الزخرفية - وضوح 12-18%</li>
+            </ul>
+            <p><strong>تعليمات:</strong> قم بالتمرير لأسفل إلى القسم الداكن أدناه. يجب أن ترى الآن نمطًا إسلاميًا جزائريًا واضحًا على الخلفية الداكنة!</p>
+        </div>
+        
+        <!-- TEST FOOTER -->
+        <div class="test-footer">
+            <div class="test-footer-content">
+                <div class="footer-links">
+                    <a href="#">ما هو الحراك؟</a>
+                    <a href="#">الميثاق الأخلاقي</a>
+                    <a href="#">تواصل معنا</a>
+                </div>
+                <p>منصة "أرشيف الحراك الشعبي الجزائري" - مبادرة توثيقية مستقلة</p>
+                <p>هدفنا حفظ الذاكرة الجماعية للحراك السلمي (2019-2020) للأجيال القادمة</p>
+                <div class="copyright">
+                    © 2024 أرشيف الحراك الشعبي الجزائري. جميع الحقوق محفوظة.<br>
+                    المحتوى متاح للاستخدام غير التجاري مع الإشارة إلى المصدر.
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box" style="margin-top: 30px;">
+            <h3>🎯 هل ترى النمط؟</h3>
+            <p><strong>نعم ✅</strong>: يجب أن ترى نجومًا ذهبية وخطوطًا هندسية على الخلفية الداكنة أعلاه</p>
+            <p><strong>لا ❌</strong>: قم بتحديث المتصفح (Ctrl+F5) أو تنظيف الذاكرة المؤقتة</p>
+            <p><strong>اختبار الزوم:</strong> قم بالتكبير إلى 150-200% لرؤية تفاصيل النمط بوضوح</p>
+        </div>
+    </div>
+</body>
+</html>
