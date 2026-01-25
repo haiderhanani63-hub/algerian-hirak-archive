@@ -1,0 +1,73 @@
+{
+  "images": [
+    {
+      "id": "img-001",
+      "title": "مسيرة 22 فبراير 2019",
+      "description": "المسيرة الأولى للحراك الشعبي في الجزائر العاصمة",
+      "date": "2019-02-22",
+      "location": "الجزائر العاصمة",
+      "photographer": "مجهول",
+      "file": "uploads/images/img-001.jpg",
+      "thumbnail": "uploads/images/thumbnails/img-001-thumb.jpg",
+      "tags": ["مسيرة", "22 فبراير", "الجزائر العاصمة"],
+      "featured": true,
+      "privacyBlurred": false
+    },
+    {
+      "id": "img-002",
+      "title": "لافتات إبداعية",
+      "description": "مجموعة من اللافتات الإبداعية التي رفعها المتظاهرون",
+      "date": "2019-03-15",
+      "location": "وهران",
+      "photographer": "أحمد بن علي",
+      "file": "uploads/images/img-002.jpg",
+      "thumbnail": "uploads/images/thumbnails/img-002-thumb.jpg",
+      "tags": ["لافتات", "إبداع", "وهران"],
+      "featured": false,
+      "privacyBlurred": false
+    },
+    {
+      "id": "img-003",
+      "title": "مشاركة نسائية",
+      "description": "نساء جزائريات يشاركن في المسيرة السلمية",
+      "date": "2019-03-08",
+      "location": "قسنطينة",
+      "photographer": "فاطمة الزهراء",
+      "file": "uploads/images/img-003.jpg",
+      "thumbnail": "uploads/images/thumbnails/img-003-thumb.jpg",
+      "tags": ["مرأة", "مشاركة", "قسنطينة"],
+      "featured": true,
+      "privacyBlurred": true
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid-001",
+      "title": "الجمعة الأولى للحراك",
+      "description": "فيديو توثيقي للجمعة الأولى للحراك الشعبي - 22 فبراير 2019",
+      "date": "2019-02-22",
+      "location": "الجزائر العاصمة",
+      "duration": "05:23",
+      "file": "uploads/videos/vid-001.mp4",
+      "thumbnail": "uploads/videos/thumbnails/vid-001-thumb.jpg",
+      "source": "مجهول",
+      "tags": ["22 فبراير", "الجمعة الأولى", "توثيق"],
+      "featured": true,
+      "privacyBlurred": true
+    },
+    {
+      "id": "vid-002",
+      "title": "أغاني الحراك",
+      "description": "مقطع يوثق الأغاني والهتافات السلمية للمتظاهرين",
+      "date": "2019-03-01",
+      "location": "متعددة",
+      "duration": "03:45",
+      "file": "uploads/videos/vid-002.mp4",
+      "thumbnail": "uploads/videos/thumbnails/vid-002-thumb.jpg",
+      "source": "أرشيف مواطنين",
+      "tags": ["أغاني", "هتافات", "سلمية"],
+      "featured": false,
+      "privacyBlurred": false
+    }
+  ]
+}

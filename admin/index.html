@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المحتوى - أرشيف الحراك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-green);
+        }
+        .admin-tab {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+        .admin-tab.active {
+            color: var(--primary-green);
+            border-bottom-color: var(--primary-green);
+        }
+        .admin-tab:hover {
+            color: var(--primary-green);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .file-upload {
+            border: 3px dashed #ddd;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .file-upload:hover {
+            border-color: var(--primary-green);
+            background: #f0f7f0;
+        }
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        .file-upload-label {
+            cursor: pointer;
+        }
+        .btn-submit {
+            background: var(--primary-green);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: var(--light-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 94, 58, 0.3);
+        }
+        .preview-area {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: none;
+        }
+        .preview-area.show {
+            display: block;
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .success-message.show {
+            display: block;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-right: 4px solid #007bff;
+        }
+        .instructions h3 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        .instructions ul {
+            margin: 10px 0;
+            padding-right: 25px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1 style="text-align: center; color: var(--primary-green); margin-bottom: 30px;">
+            <i class="fas fa-cog"></i> لوحة إدارة المحتوى
+        </h1>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> تم حفظ المحتوى بنجاح!
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('articles')">
+                <i class="fas fa-newspaper"></i> إضافة مقال
+            </button>
+            <button class="admin-tab" onclick="switchTab('images')">
+                <i class="fas fa-image"></i> إضافة صورة
+            </button>
+            <button class="admin-tab" onclick="switchTab('videos')">
+                <i class="fas fa-video"></i> إضافة فيديو
+            </button>
+            <button class="admin-tab" onclick="switchTab('testimonials')">
+                <i class="fas fa-comments"></i> إضافة شهادة
+            </button>
+        </div>
+
+        <!-- Articles Tab -->
+        <div class="tab-content active" id="articles-tab">
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> تعليمات إضافة المقالات</h3>
+                <ul>
+                    <li>اكتب عنوان المقال بوضوح</li>
+                    <li>أضف معلومات الكاتب (الاسم والصفة)</li>
+                    <li>اكتب ملخصاً موجزاً للمقال (2-3 سطور)</li>
+                    <li>يمكن كتابة المقال كاملاً في حقل المحتوى، أو رفع ملف HTML</li>
+                    <li>أضف الكلمات المفتاحية لتسهيل البحث</li>
+                </ul>
+            </div>
+
+            <form id="articleForm">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> عنوان المقال *</label>
+                    <input type="text" name="title" required placeholder="مثال: الحراك الجزائري: قراءة تحليلية">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> اسم الكاتب *</label>
+                    <input type="text" name="authorName" required placeholder="مثال: د. خالد صالح">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-id-badge"></i> صفة الكاتب</label>
+                    <input type="text" name="authorTitle" placeholder="مثال: أستاذ العلوم السياسية">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> ملخص المقال *</label>
+                    <textarea name="summary" required placeholder="اكتب ملخصاً قصيراً للمقال (2-3 سطور)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> تاريخ النشر *</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> محتوى المقال الكامل</label>
+                    <textarea name="content" placeholder="اكتب محتوى المقال كاملاً هنا..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-upload"></i> أو ارفع ملف المقال (HTML أو Word)</label>
+                    <div class="file-upload" onclick="document.getElementById('articleFile').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary-green);"></i>
+                        <p>انقر لاختيار ملف أو اسحبه هنا</p>
+                        <input type="file" id="articleFile" name="articleFile" accept=".html,.htm,.docx,.doc">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> الكلمات المفتاحية (افصل بينها بفاصلة)</label>
+                    <input type="text" name="tags" placeholder="مثال: تحليل سياسي، الحراك، الجزائر">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="featured"> مقال مميز (يظهر في الصفحة الرئيسية)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ المقال
+                </button>
+            </form>
+
+            <div class="preview-area" id="articlePreview">
+                <h3>معاينة المقال</h3>
+                <div id="articlePreviewContent"></div>
+            </div>
+        </div>
+
+        <!-- Images Tab -->
+        <div class="tab-content" id="images-tab">
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> تعليمات إضافة الصور</h3>
+                <ul>
+                    <li>ارفع صوراً بجودة عالية (يفضل 1920×1080 على الأقل)</li>
+                    <li>الصيغ المدعومة: JPG, PNG, WebP</li>
+                    <li>أضف وصفاً تفصيلياً للصورة</li>
+                    <li>حدد إن كانت الوجوه مطموسة لحماية الخصوصية</li>
+                    <li>اذكر المصور إن كان معروفاً</li>
+                </ul>
+            </div>
+
+            <form id="imageForm">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> عنوان الصورة *</label>
+                    <input type="text" name="title" required placeholder="مثال: مسيرة 22 فبراير 2019">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> وصف الصورة *</label>
+                    <textarea name="description" required placeholder="وصف تفصيلي للصورة وسياقها"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> تاريخ الصورة *</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> الموقع *</label>
+                    <input type="text" name="location" required placeholder="مثال: الجزائر العاصمة">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-camera"></i> اسم المصور</label>
+                    <input type="text" name="photographer" placeholder="مثال: أحمد بن علي (اتركه فارغاً إن كان مجهولاً)">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-upload"></i> رفع الصورة *</label>
+                    <div class="file-upload" onclick="document.getElementById('imageFile').click()">
+                        <i class="fas fa-image" style="font-size: 3rem; color: var(--primary-green);"></i>
+                        <p>انقر لاختيار صورة</p>
+                        <input type="file" id="imageFile" name="imageFile" accept="image/*" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> الكلمات المفتاحية</label>
+                    <input type="text" name="tags" placeholder="مثال: مسيرة، 22 فبراير، الجزائر العاصمة">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="privacyBlurred"> الوجوه مطموسة (لحماية الخصوصية)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="featured"> صورة مميزة
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+            </form>
+        </div>
+
+        <!-- Videos Tab -->
+        <div class="tab-content" id="videos-tab">
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> تعليمات إضافة الفيديوهات</h3>
+                <ul>
+                    <li>ارفع فيديوهات بصيغة MP4 (الأفضل للويب)</li>
+                    <li>حاول أن يكون حجم الفيديو أقل من 100 ميجابايت</li>
+                    <li>أضف وصفاً تفصيلياً لمحتوى الفيديو</li>
+                    <li>حدد مدة الفيديو بالدقائق والثواني</li>
+                    <li>اذكر المصدر إن كان معروفاً</li>
+                </ul>
+            </div>
+
+            <form id="videoForm">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> عنوان الفيديو *</label>
+                    <input type="text" name="title" required placeholder="مثال: الجمعة الأولى للحراك">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> وصف الفيديو *</label>
+                    <textarea name="description" required placeholder="وصف تفصيلي لمحتوى الفيديو"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> تاريخ التصوير *</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> الموقع *</label>
+                    <input type="text" name="location" required placeholder="مثال: الجزائر العاصمة">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> مدة الفيديو *</label>
+                    <input type="text" name="duration" required placeholder="مثال: 05:23 (دقائق:ثواني)">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-video"></i> مصدر الفيديو</label>
+                    <input type="text" name="source" placeholder="مثال: أرشيف مواطنين (اتركه فارغاً إن كان مجهولاً)">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-upload"></i> رفع الفيديو *</label>
+                    <div class="file-upload" onclick="document.getElementById('videoFile').click()">
+                        <i class="fas fa-film" style="font-size: 3rem; color: var(--primary-green);"></i>
+                        <p>انقر لاختيار فيديو</p>
+                        <input type="file" id="videoFile" name="videoFile" accept="video/*" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> الكلمات المفتاحية</label>
+                    <input type="text" name="tags" placeholder="مثال: 22 فبراير، الجمعة الأولى، توثيق">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="privacyBlurred"> الوجوه مطموسة
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="featured"> فيديو مميز
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ الفيديو
+                </button>
+            </form>
+        </div>
+
+        <!-- Testimonials Tab -->
+        <div class="tab-content" id="testimonials-tab">
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> تعليمات إضافة الشهادات</h3>
+                <ul>
+                    <li>احترم خصوصية الشاهد (يمكن استخدام اسم مستعار)</li>
+                    <li>تحقق من صحة الشهادة قبل النشر</li>
+                    <li>اكتب الشهادة كما وردت دون تحريف</li>
+                    <li>أضف معلومات أساسية (العمر، المهنة، المدينة)</li>
+                    <li>حدد إن كانت الشهادة محمية الخصوصية</li>
+                </ul>
+            </div>
+
+            <form id="testimonyForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> اسم الشاهد *</label>
+                    <input type="text" name="name" required placeholder="مثال: محمد (اسم مستعار)">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> العمر</label>
+                    <input type="number" name="age" placeholder="مثال: 28">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> المهنة</label>
+                    <input type="text" name="occupation" placeholder="مثال: مهندس">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> المدينة *</label>
+                    <input type="text" name="location" required placeholder="مثال: الجزائر العاصمة">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> تاريخ الشهادة *</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-quote-right"></i> نص الشهادة *</label>
+                    <textarea name="testimony" required placeholder="اكتب الشهادة كاملة هنا..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> الكلمات المفتاحية</label>
+                    <input type="text" name="tags" placeholder="مثال: الجمعة الأولى، سلمية، أمل">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="verified"> شهادة محققة (تم التحقق من صحتها)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="privacyProtected" checked> محمية الخصوصية (اسم مستعار)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="featured"> شهادة مميزة
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ الشهادة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.closest('.admin-tab').classList.add('active');
+        }
+
+        // Form submission handlers
+        document.getElementById('articleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFormSubmit('article', this);
+        });
+
+        document.getElementById('imageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFormSubmit('image', this);
+        });
+
+        document.getElementById('videoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFormSubmit('video', this);
+        });
+
+        document.getElementById('testimonyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handleFormSubmit('testimony', this);
+        });
+
+        function handleFormSubmit(type, form) {
+            const formData = new FormData(form);
+            const data = {};
+            
+            // Convert FormData to object
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            // Generate JSON output
+            const jsonOutput = JSON.stringify(data, null, 2);
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+
+            // Log to console (in production, this would send to backend)
+            console.log(`New ${type} submitted:`, jsonOutput);
+            
+            // Download JSON file
+            downloadJSON(data, type);
+            
+            // Reset form
+            form.reset();
+        }
+
+        function downloadJSON(data, type) {
+            const filename = `${type}-${Date.now()}.json`;
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // File preview handlers
+        document.getElementById('imageFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    console.log('Image loaded:', file.name);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
