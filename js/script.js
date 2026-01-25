@@ -1,5 +1,262 @@
 // js/script.js
 
+// ========== BILINGUAL SYSTEM ==========
+const translations = {
+    ar: {
+        // Header & Navigation
+        disclaimer: "منصة توثيقية مستقلة. لا تمثل أي قيادة سياسية ولا تتبنى أي خطاب تحريضي.",
+        logo: "أرشيف",
+        logoSpan: "الحراك الشعبي الجزائري",
+        langButton: "EN",
+        
+        // Menu items
+        menuHome: "الرئيسية",
+        menuAbout: "ما هو الحراك؟",
+        menuTimeline: "الأرشيف الزمني",
+        menuArticles: "المقالات",
+        menuTestimonials: "شهادات ميدانية",
+        menuMedia: "الوسائط",
+        menuAcademic: "القسم الأكاديمي",
+        menuEthics: "الميثاق الأخلاقي",
+        menuContact: "تواصل معنا",
+        
+        // Hero section
+        heroTitle: "أرشيف",
+        heroTitleSpan: "الحراك الشعبي الجزائري",
+        heroTagline: "حفظ الذاكرة الجماعية للحراك السلمي (2019-2020)",
+        heroQuote: "\"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ\"",
+        heroQuoteRef: "سورة الرعد، الآية 11",
+        
+        // Buttons
+        btnExplore: "استكشف الأرشيف",
+        btnContribute: "ساهم في الأرشيف",
+        
+        // Footer
+        footerPlatform: "منصة \"أرشيف الحراك الشعبي الجزائري\" - مبادرة توثيقية مستقلة",
+        footerGoal: "هدفنا حفظ الذاكرة الجماعية للحراك السلمي (2019-2020) للأجيال القادمة",
+        footerCopyright: "أرشيف الحراك الشعبي الجزائري. جميع الحقوق محفوظة.",
+        footerLicense: "المحتوى متاح للاستخدام غير التجاري مع الإشارة إلى المصدر.",
+        
+        // ARIA labels
+        ariaMenuToggle: "فتح القائمة",
+        ariaMenuClose: "إغلاق القائمة",
+        ariaScrollTop: "العودة إلى الأعلى",
+        ariaLangSwitch: "تبديل اللغة / Switch Language"
+    },
+    en: {
+        // Header & Navigation
+        disclaimer: "Independent documentation platform. Does not represent any political leadership or promote any divisive discourse.",
+        logo: "Archive of",
+        logoSpan: "Algerian Popular Movement",
+        langButton: "عربي",
+        
+        // Menu items
+        menuHome: "Home",
+        menuAbout: "About Hirak",
+        menuTimeline: "Timeline Archive",
+        menuArticles: "Articles",
+        menuTestimonials: "Field Testimonies",
+        menuMedia: "Media",
+        menuAcademic: "Academic Section",
+        menuEthics: "Ethical Charter",
+        menuContact: "Contact Us",
+        
+        // Hero section
+        heroTitle: "Archive of",
+        heroTitleSpan: "Algerian Popular Movement",
+        heroTagline: "Preserving the collective memory of the peaceful Hirak (2019-2020)",
+        heroQuote: "\"Indeed, Allah will not change the condition of a people until they change what is in themselves\"",
+        heroQuoteRef: "Quran, Surah Ar-Ra'd, Verse 11",
+        
+        // Buttons
+        btnExplore: "Explore Archive",
+        btnContribute: "Contribute to Archive",
+        
+        // Footer
+        footerPlatform: "\"Algerian Hirak Popular Archive\" Platform - An independent documentation initiative",
+        footerGoal: "Our goal is to preserve the collective memory of the peaceful movement (2019-2020) for future generations",
+        footerCopyright: "Algerian Hirak Popular Archive. All rights reserved.",
+        footerLicense: "Content available for non-commercial use with attribution.",
+        
+        // ARIA labels
+        ariaMenuToggle: "Open menu",
+        ariaMenuClose: "Close menu",
+        ariaScrollTop: "Scroll to top",
+        ariaLangSwitch: "Switch Language / تبديل اللغة"
+    }
+};
+
+function initLanguageSwitcher() {
+    const switcher = document.getElementById('languageSwitcher');
+    if (!switcher) return;
+    
+    // Get saved language or default to Arabic
+    let currentLang = localStorage.getItem('siteLanguage') || 'ar';
+    
+    // Apply language on page load
+    applyLanguage(currentLang);
+    
+    // Switch language on button click
+    switcher.addEventListener('click', function() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        localStorage.setItem('siteLanguage', currentLang);
+        applyLanguage(currentLang);
+        console.log(`Language switched to: ${currentLang}`);
+    });
+}
+
+function applyLanguage(lang) {
+    const html = document.documentElement;
+    const trans = translations[lang];
+    
+    // Update HTML attributes
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    
+    // Update body class for styling
+    document.body.className = `lang-${lang}`;
+    
+    // Update language switcher button
+    const langButton = document.getElementById('languageSwitcher');
+    if (langButton) {
+        const langText = langButton.querySelector('.lang-text');
+        if (langText) langText.textContent = trans.langButton;
+        langButton.setAttribute('title', trans.langButton === 'EN' ? 'English' : 'العربية');
+    }
+    
+    // Update disclaimer
+    const disclaimer = document.querySelector('.disclaimer');
+    if (disclaimer) {
+        disclaimer.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${trans.disclaimer}`;
+    }
+    
+    // Update logo
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        const span = logo.querySelector('span');
+        if (span) {
+            logo.childNodes[0].textContent = trans.logo + ' ';
+            span.textContent = trans.logoSpan;
+        }
+    }
+    
+    // Update navigation menu (desktop)
+    updateNavigationLinks('header nav', trans);
+    
+    // Update navigation menu (mobile)
+    updateNavigationLinks('.mobile-nav-drawer nav', trans);
+    
+    // Update hero section
+    updateHeroSection(trans);
+    
+    // Update buttons
+    updateButtons(trans);
+    
+    // Update footer
+    updateFooter(trans);
+    
+    // Update ARIA labels
+    updateAriaLabels(trans);
+    
+    console.log(`Language applied: ${lang}`);
+}
+
+function updateNavigationLinks(selector, trans) {
+    const nav = document.querySelector(selector);
+    if (!nav) return;
+    
+    const links = nav.querySelectorAll('a');
+    links.forEach((link, index) => {
+        const icon = link.querySelector('i');
+        const iconClass = icon ? icon.className : '';
+        
+        // Map links to translations
+        const linkMap = {
+            'index.html': `<i class="${iconClass}"></i> ${trans.menuHome}`,
+            'about.html': `<i class="${iconClass}"></i> ${trans.menuAbout}`,
+            'timeline.html': `<i class="${iconClass}"></i> ${trans.menuTimeline}`,
+            'articles.html': `<i class="${iconClass}"></i> ${trans.menuArticles}`,
+            'testimonials.html': `<i class="${iconClass}"></i> ${trans.menuTestimonials}`,
+            'media.html': `<i class="${iconClass}"></i> ${trans.menuMedia}`,
+            'academic.html': `<i class="${iconClass}"></i> ${trans.menuAcademic}`,
+            'ethics.html': `<i class="${iconClass}"></i> ${trans.menuEthics}`,
+            'contact.html': `<i class="${iconClass}"></i> ${trans.menuContact}`
+        };
+        
+        const href = link.getAttribute('href');
+        const filename = href.split('/').pop();
+        
+        if (linkMap[filename]) {
+            link.innerHTML = linkMap[filename];
+        }
+    });
+}
+
+function updateHeroSection(trans) {
+    // Hero title
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+        const span = heroTitle.querySelector('span');
+        if (span) {
+            // Clear text nodes and update
+            heroTitle.childNodes.forEach(node => {
+                if (node.nodeType === 3) node.textContent = trans.heroTitle + '\n                    ';
+            });
+            span.textContent = trans.heroTitleSpan;
+        }
+    }
+    
+    // Hero tagline
+    const heroTagline = document.querySelector('.hero-tagline');
+    if (heroTagline) heroTagline.textContent = trans.heroTagline;
+    
+    // Hero quote
+    const heroQuote = document.querySelector('.hero-quote q');
+    if (heroQuote) heroQuote.textContent = trans.heroQuote;
+    
+    const heroQuoteRef = document.querySelector('.hero-quote cite');
+    if (heroQuoteRef) heroQuoteRef.textContent = trans.heroQuoteRef;
+}
+
+function updateButtons(trans) {
+    const buttons = document.querySelectorAll('.hero-buttons .btn');
+    if (buttons.length >= 2) {
+        buttons[0].innerHTML = `<i class="fas fa-archive"></i> ${trans.btnExplore}`;
+        buttons[1].innerHTML = `<i class="fas fa-plus-circle"></i> ${trans.btnContribute}`;
+    }
+}
+
+function updateFooter(trans) {
+    const footerPs = document.querySelectorAll('footer p');
+    if (footerPs.length >= 2) {
+        footerPs[0].textContent = trans.footerPlatform;
+        footerPs[1].textContent = trans.footerGoal;
+    }
+    
+    const copyright = document.querySelector('.copyright');
+    if (copyright) {
+        const year = new Date().getFullYear();
+        copyright.innerHTML = `© <span id="currentYear">${year}</span> ${trans.footerCopyright}<br>${trans.footerLicense}`;
+    }
+}
+
+function updateAriaLabels(trans) {
+    const mobileToggle = document.querySelector('.mobile-menu-toggle');
+    if (mobileToggle) mobileToggle.setAttribute('aria-label', trans.ariaMenuToggle);
+    
+    const mobileClose = document.querySelector('.mobile-menu-close');
+    if (mobileClose) mobileClose.setAttribute('aria-label', trans.ariaMenuClose);
+    
+    const scrollBtn = document.querySelector('.scroll-to-top');
+    if (scrollBtn) {
+        scrollBtn.setAttribute('aria-label', trans.ariaScrollTop);
+        scrollBtn.setAttribute('title', trans.ariaScrollTop);
+    }
+    
+    const langSwitcher = document.getElementById('languageSwitcher');
+    if (langSwitcher) langSwitcher.setAttribute('aria-label', trans.ariaLangSwitch);
+}
+
 // ========== MOBILE NAVIGATION ==========
 function initMobileNavigation() {
     const mobileToggle = document.querySelector('.mobile-menu-toggle');
@@ -131,6 +388,9 @@ function submitForm() {
 // دالة للتحميل الأولي
 document.addEventListener('DOMContentLoaded', function() {
     console.log('تم تحميل الأرشيف الجزائري بنجاح');
+    
+    // Initialize language switcher FIRST
+    initLanguageSwitcher();
     
     // Initialize mobile navigation
     initMobileNavigation();
