@@ -142,7 +142,7 @@ header::after {
 .language-switcher {
     position: absolute;
     top: 20px;
-    left: 20px;
+    right: 20px;  /* Changed from left to right to avoid mobile menu overlap */
     background: rgba(255, 255, 255, 0.15);
     border: 2px solid var(--accent-gold);
     color: white;
@@ -156,7 +156,7 @@ header::after {
     align-items: center;
     gap: 8px;
     backdrop-filter: blur(5px);
-    z-index: 1000;
+    z-index: 1002;  /* Higher than mobile menu toggle (1001) */
 }
 
 .language-switcher:hover {
@@ -1140,8 +1140,8 @@ body.lang-en h3 {
 
 /* Language switcher positioning for LTR */
 body.lang-en .language-switcher {
-    left: auto;
-    right: 20px;
+    right: auto;
+    left: 20px;
 }
 
 /* Logo alignment for LTR */
