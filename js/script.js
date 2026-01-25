@@ -47,7 +47,7 @@ const translations = {
         // Header & Navigation
         disclaimer: "Independent documentation platform. Does not represent any political leadership or promote any divisive discourse.",
         logo: "Archive of",
-        logoSpan: "Algerian Popular Movement",
+        logoSpan: "Algerian Hirak",
         langButton: "عربي",
         
         // Menu items
@@ -63,7 +63,7 @@ const translations = {
         
         // Hero section
         heroTitle: "Archive of",
-        heroTitleSpan: "Algerian Popular Movement",
+        heroTitleSpan: "Algerian Hirak",
         heroTagline: "Preserving the collective memory of the peaceful Hirak (2019-2020)",
         heroQuote: "\"Indeed, Allah will not change the condition of a people until they change what is in themselves\"",
         heroQuoteRef: "Quran, Surah Ar-Ra'd, Verse 11",
@@ -73,9 +73,9 @@ const translations = {
         btnContribute: "Contribute to Archive",
         
         // Footer
-        footerPlatform: "\"Algerian Hirak Popular Archive\" Platform - An independent documentation initiative",
-        footerGoal: "Our goal is to preserve the collective memory of the peaceful movement (2019-2020) for future generations",
-        footerCopyright: "Algerian Hirak Popular Archive. All rights reserved.",
+        footerPlatform: "\"Algerian Hirak Archive\" Platform - An independent documentation initiative",
+        footerGoal: "Our goal is to preserve the collective memory of the peaceful Hirak (2019-2020) for future generations",
+        footerCopyright: "Algerian Hirak Archive. All rights reserved.",
         footerLicense: "Content available for non-commercial use with attribution.",
         
         // ARIA labels
