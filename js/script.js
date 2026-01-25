@@ -80,6 +80,41 @@ function initMobileNavigation() {
     console.log('Mobile navigation initialized successfully');
 }
 
+// ========== SCROLL TO TOP BUTTON ==========
+function initScrollToTop() {
+    // Create the button element
+    const scrollBtn = document.createElement('button');
+    scrollBtn.className = 'scroll-to-top';
+    scrollBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    scrollBtn.setAttribute('aria-label', 'العودة إلى الأعلى');
+    scrollBtn.setAttribute('title', 'العودة إلى الأعلى');
+    scrollBtn.setAttribute('type', 'button');
+    
+    // Add button to body
+    document.body.appendChild(scrollBtn);
+    
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            scrollBtn.classList.add('visible');
+        } else {
+            scrollBtn.classList.remove('visible');
+        }
+    });
+    
+    // Smooth scroll to top when clicked
+    scrollBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Scroll to top clicked');
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    console.log('Scroll to top button initialized');
+}
+
 // دالة محاكاة إرسال النموذج (لصفحة التواصل)
 function submitForm() {
     const formMessage = document.getElementById('formMessage');
@@ -99,6 +134,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize mobile navigation
     initMobileNavigation();
+    
+    // Initialize scroll to top button
+    initScrollToTop();
     
     // تفعيل إرسال النموذج إذا كان موجوداً
     const contactForm = document.getElementById('contactForm');
