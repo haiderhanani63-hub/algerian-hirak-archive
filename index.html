@@ -13,15 +13,28 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/enhanced-components.css">
 </head>
 <body>
-    <!-- التنبيه العلوي -->
-    <div class="disclaimer container">
-        <i class="fas fa-exclamation-circle"></i> منصة توثيقية مستقلة. لا تمثل أي قيادة سياسية ولا تتبنى أي خطاب تحريضي.
+    <!-- التنبيه العلوي - Enhanced -->
+    <div class="disclaimer-enhanced">
+        <div class="container">
+            <i class="fas fa-university"></i> مركز توثيق أكاديمي مستقل | الالتزام بالموضوعية العلمية والحياد المنهجي | لا انتماء سياسي
+        </div>
     </div>
 
-    <!-- الهيدر مع القائمة -->
+    <!-- الهيدر مع القائمة - Enhanced -->
     <header>
+        <!-- Enhanced Header Top Bar -->
+        <div class="header-top">
+            <div class="container">
+                <div class="header-info">
+                    <div><i class="fas fa-calendar-alt"></i> فترة التوثيق: فبراير 2019 - مارس 2020</div>
+                    <div><i class="fas fa-shield-alt"></i> معتمد على المنهجية العلمية</div>
+                </div>
+            </div>
+        </div>
+        
         <div class="container">
             <!-- Mobile menu toggle button -->
             <button class="mobile-menu-toggle" 
@@ -32,18 +45,23 @@
                 <i class="fas fa-bars"></i>
             </button>
             
-            <div class="logo">أرشيف <span>الحراك الشعبي الجزائري</span></div>
-            <nav>
+            <!-- Enhanced Logo Section -->
+            <div class="logo-section">
+                <div class="logo">أرشيف <span class="logo-accent">الحراك الشعبي الجزائري</span></div>
+                <div class="logo-subtitle">مركز التوثيق والدراسات الأكاديمية</div>
+            </div>
+            
+            <nav class="nav-enhanced">
                 <ul>
                     <li><a href="index.html" class="active-page"><i class="fas fa-home"></i> الرئيسية</a></li>
-                    <li><a href="pages/about.html"><i class="fas fa-info-circle"></i> ما هو الحراك؟</a></li>
-                    <li><a href="pages/timeline.html"><i class="fas fa-calendar-alt"></i> الأرشيف الزمني</a></li>
-                    <li><a href="pages/articles.html"><i class="fas fa-newspaper"></i> المقالات</a></li>
-                    <li><a href="pages/testimonials.html"><i class="fas fa-comments"></i> شهادات ميدانية</a></li>
+                    <li><a href="pages/about.html"><i class="fas fa-info-circle"></i> السياق</a></li>
+                    <li><a href="pages/timeline.html"><i class="fas fa-calendar-alt"></i> الأرشيف</a></li>
+                    <li><a href="pages/articles.html"><i class="fas fa-newspaper"></i> التحليل</a></li>
+                    <li><a href="pages/testimonials.html"><i class="fas fa-comments"></i> الشهادات</a></li>
                     <li><a href="pages/media.html"><i class="fas fa-photo-video"></i> الوسائط</a></li>
-                    <li><a href="pages/academic.html"><i class="fas fa-graduation-cap"></i> القسم الأكاديمي</a></li>
-                    <li><a href="pages/ethics.html"><i class="fas fa-handshake"></i> الميثاق الأخلاقي</a></li>
-                    <li><a href="pages/contact.html"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+                    <li><a href="pages/academic.html"><i class="fas fa-graduation-cap"></i> الأبحاث</a></li>
+                    <li><a href="pages/methodology.html"><i class="fas fa-microscope"></i> المنهجية</a></li>
+                    <li><a href="pages/contact.html"><i class="fas fa-envelope"></i> المساهمة</a></li>
                 </ul>
             </nav>
         </div>
@@ -58,14 +76,14 @@
         <nav>
             <ul>
                 <li><a href="index.html" class="active-page"><i class="fas fa-home"></i> الرئيسية</a></li>
-                <li><a href="pages/about.html"><i class="fas fa-info-circle"></i> ما هو الحراك؟</a></li>
-                <li><a href="pages/timeline.html"><i class="fas fa-calendar-alt"></i> الأرشيف الزمني</a></li>
-                <li><a href="pages/articles.html"><i class="fas fa-newspaper"></i> المقالات</a></li>
-                <li><a href="pages/testimonials.html"><i class="fas fa-comments"></i> شهادات ميدانية</a></li>
+                <li><a href="pages/about.html"><i class="fas fa-info-circle"></i> السياق</a></li>
+                <li><a href="pages/timeline.html"><i class="fas fa-calendar-alt"></i> الأرشيف</a></li>
+                <li><a href="pages/articles.html"><i class="fas fa-newspaper"></i> التحليل</a></li>
+                <li><a href="pages/testimonials.html"><i class="fas fa-comments"></i> الشهادات</a></li>
                 <li><a href="pages/media.html"><i class="fas fa-photo-video"></i> الوسائط</a></li>
-                <li><a href="pages/academic.html"><i class="fas fa-graduation-cap"></i> القسم الأكاديمي</a></li>
-                <li><a href="pages/ethics.html"><i class="fas fa-handshake"></i> الميثاق الأخلاقي</a></li>
-                <li><a href="pages/contact.html"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+                <li><a href="pages/academic.html"><i class="fas fa-graduation-cap"></i> الأبحاث</a></li>
+                <li><a href="pages/methodology.html"><i class="fas fa-microscope"></i> المنهجية</a></li>
+                <li><a href="pages/contact.html"><i class="fas fa-envelope"></i> المساهمة</a></li>
             </ul>
         </nav>
     </div>
@@ -104,47 +122,86 @@
             </div>
         </section>
 
-        <!-- المحتوى الرئيسي -->
+        <!-- المحتوى الرئيسي - Enhanced -->
         <section class="page-content">
-            <h1><i class="fas fa-book-open"></i> عن الأرشيف</h1>
-            <p>الحراك الشعبي الجزائري (شباط/فبراير 2019 – آذار/مارس 2020) كان حركة احتجاجية سلمية واسعة، طالبت بعدم ترشح الرئيس عبد العزيز بوتفليقة لعهدة خامسة وتغيير النظام السياسي القائم.</p>
-            <p>تميز الحراك بمشاركة جماهيرية حاشدة في معظم المدن الجزائرية، وبسلميته رغم الحظر القانوني للتظاهر الذي كان سارياً منذ 2001.</p>
-            <p>يقدم هذا الأرشيف توثيقاً زمنياً مفصلاً للأحداث، مع جمع المواد البصرية، والشهادات الميدانية، والتحليلات الأكاديمية، دون انحياز سياسي أو دعوة للعنف.</p>
+            <h1><i class="fas fa-book-open"></i> الأرشيف الوطني للحراك الشعبي الجزائري</h1>
+            
+            <p class="lead">يُعد الحراك الشعبي الجزائري (فبراير 2019 - مارس 2020) ظاهرة اجتماعية-سياسية استثنائية في تاريخ الجزائر المعاصر، تميزت بمشاركة جماهيرية واسعة عبر مختلف المدن، وبطابعها السلمي الملحوظ.</p>
+            
+            <!-- Info Box: About this Archive -->
+            <div class="info-box info-box-methodology">
+                <h3><i class="fas fa-info-circle"></i> عن هذا الأرشيف</h3>
+                <p>يهدف هذا المشروع الأكاديمي إلى توثيق الحراك بمنهجية علمية صارمة، مع الالتزام بمبادئ الموضوعية والحياد البحثي.</p>
+                <p><strong>المنهجية:</strong> التحليل التاريخي | التوثيق الميداني | المراجعة الأكاديمية | التحقق من المصادر</p>
+            </div>
             
             <h2><i class="fas fa-th-large"></i> أقسام الأرشيف</h2>
             <div class="card-grid" id="archive-sections">
-                <div class="card">
-                    <h3><i class="fas fa-calendar-alt"></i> الأرشيف الزمني</h3>
-                    <p>تصفح الأحداث مرتبة حسب التاريخ والمدينة مع وصف محايد ومصادر موثقة.</p>
-                    <a href="pages/timeline.html" class="btn"><i class="fas fa-arrow-left"></i> استعرض الأرشيف</a>
+                <div class="card research-card">
+                    <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>التسلسل الزمني</h3>
+                    <p>توثيق كرونولوجي شامل للأحداث مع التحليل السياقي والتوثيق المصدري.</p>
+                    <a href="pages/timeline.html" class="btn"><i class="fas fa-arrow-left"></i> استعراض</a>
                 </div>
-                <div class="card">
-                    <h3><i class="fas fa-photo-video"></i> الوسائط المتعددة</h3>
-                    <p>معارض للصور ومقاطع الفيديو واللافتات التي توثق أيام الحراك.</p>
-                    <a href="pages/media.html" class="btn"><i class="fas fa-arrow-left"></i> شاهد الوسائط</a>
+                <div class="card research-card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>التحليل الأكاديمي</h3>
+                    <p>تحليلات معمقة للأبعاد السياسية والاجتماعية والاقتصادية.</p>
+                    <a href="pages/articles.html" class="btn"><i class="fas fa-arrow-left"></i> التحليلات</a>
                 </div>
-                <div class="card">
-                    <h3><i class="fas fa-comments"></i> شهادات من الميدان</h3>
-                    <p>قصص إنسانية وروايات مباشرة من المشاركين في الحراك.</p>
-                    <a href="pages/testimonials.html" class="btn"><i class="fas fa-arrow-left"></i> اقرأ الشهادات</a>
+                <div class="card research-card">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3>الشهادات الميدانية</h3>
+                    <p>روايات شفوية موثقة من مشاركين ومراقبين مع حماية الخصوصية.</p>
+                    <a href="pages/testimonials.html" class="btn"><i class="fas fa-arrow-left"></i> الشهادات</a>
                 </div>
-                <div class="card">
-                    <h3><i class="fas fa-graduation-cap"></i> دراسات وأبحاث</h3>
-                    <p>تحليلات أكاديمية وتقارير علمية عن الحراك وسياقه.</p>
-                    <a href="pages/academic.html" class="btn"><i class="fas fa-arrow-left"></i> زر القسم الأكاديمي</a>
+                <div class="card research-card">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>الأبحاث والدراسات</h3>
+                    <p>دراسات وأطروحات أكاديمية محكمة ومراجعة من قبل خبراء.</p>
+                    <a href="pages/academic.html" class="btn"><i class="fas fa-arrow-left"></i> المكتبة</a>
                 </div>
             </div>
             
-            <h2><i class="fas fa-star"></i> أحداث بارزة</h2>
-            <div class="card">
-                <div class="event-date"><i class="fas fa-calendar"></i> 22 فبراير 2019</div>
-                <h4>انطلاق المسيرات الكبرى</h4>
-                <p>خروج مئات الآلاف في مسيرات سلمية بعد صلاة الجمعة في العاصمة الجزائر ومدن كبرى أخرى، رافعين شعارات رفض العهدة الخامسة.</p>
+            <h2><i class="fas fa-star"></i> المعالم الرئيسية</h2>
+            
+            <!-- Event Card 1 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date">22 فبراير 2019</div>
+                    <h4 class="event-title">بداية المسيرات الجماهيرية</h4>
+                </div>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-map-marker-alt"></i> العاصمة وعدة مدن</div>
+                    <div class="event-meta-item"><i class="fas fa-users"></i> مئات الآلاف</div>
+                </div>
+                <p>خروج أعداد كبيرة في مسيرات سلمية بعد صلاة الجمعة في العاصمة الجزائر ومدن كبرى أخرى، رافعين شعارات رفض العهدة الخامسة: "لا للعهدة الخامسة".</p>
+                <p class="academic-note">ملاحظة منهجية: التقديرات العددية تختلف بحسب المصادر المختلفة. اعتمدنا على مقارنة متقاطعة للمصادر الإعلامية والرسمية.</p>
             </div>
-            <div class="card">
-                <div class="event-date"><i class="fas fa-calendar"></i> 2 أبريل 2019</div>
-                <h4>استقالة الرئيس بوتفليقة</h4>
-                <p>إعلان استقالة الرئيس عبد العزيز بوتفليقة بعد أسابيع من الاحتجاجات الشعبية المستمرة.</p>
+            
+            <!-- Event Card 2 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date">2 أبريل 2019</div>
+                    <h4 class="event-title">استقالة الرئيس بوتفليقة</h4>
+                </div>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-landmark"></i> إعلان رسمي</div>
+                </div>
+                <p>إعلان استقالة الرئيس عبد العزيز بوتفليقة بعد ستة أسابيع من الاحتجاجات الشعبية المستمرة. استمر الحراك بعد الاستقالة مع تطور المطالب نحو تغيير شامل للنظام السياسي.</p>
+            </div>
+            
+            <!-- Event Card 3 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date">12 ديسمبر 2019</div>
+                    <h4 class="event-title">الانتخابات الرئاسية</h4>
+                </div>
+                <div class="event-meta">
+                    <div class="event-meta-item"><i class="fas fa-vote-yea"></i> انتخابات مبكرة</div>
+                </div>
+                <p>انتخاب عبد المجيد تبون رئيساً للجمهورية وسط دعوات واسعة للمقاطعة واستمرار المظاهرات.</p>
+                <p class="academic-note">تباين كبير في تقديرات نسبة المشاركة بين المصادر الرسمية والمستقلة.</p>
             </div>
             
             <div class="stats">
@@ -182,19 +239,49 @@
         </section>
     </main>
 
-    <!-- الفوتر -->
+    <!-- الفوتر - Enhanced -->
     <footer>
         <div class="container">
-            <div class="footer-links">
-                <a href="pages/about.html">ما هو الحراك؟</a>
-                <a href="pages/ethics.html">الميثاق الأخلاقي</a>
-                <a href="pages/contact.html">تواصل معنا</a>
+            <!-- 4-Column Footer Layout -->
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن الأرشيف</h3>
+                    <p>مركز توثيق أكاديمي مستقل لحفظ الذاكرة الجماعية للحراك الشعبي الجزائري السلمي (2019-2020).</p>
+                    <p>الالتزام بالمنهجية العلمية والموضوعية والحياد البحثي.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="pages/about.html"><i class="fas fa-chevron-left"></i> السياق التاريخي</a></li>
+                        <li><a href="pages/timeline.html"><i class="fas fa-chevron-left"></i> الأرشيف الزمني</a></li>
+                        <li><a href="pages/academic.html"><i class="fas fa-chevron-left"></i> الأبحاث الأكاديمية</a></li>
+                        <li><a href="pages/methodology.html"><i class="fas fa-chevron-left"></i> المنهجية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>المبادئ الأساسية</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> استقلالية أكاديمية</li>
+                        <li><i class="fas fa-check"></i> موضوعية علمية</li>
+                        <li><i class="fas fa-check"></i> حماية الخصوصية</li>
+                        <li><i class="fas fa-check"></i> شفافية منهجية</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <p><i class="fas fa-envelope"></i> info@hirak-archive.org</p>
+                    <p><i class="fas fa-map-marker-alt"></i> الجزائر</p>
+                    <p><i class="fas fa-globe"></i> مبادرة توثيقية مستقلة</p>
+                </div>
             </div>
-            <p>منصة "أرشيف الحراك الشعبي الجزائري" - مبادرة توثيقية مستقلة</p>
-            <p>هدفنا حفظ الذاكرة الجماعية للحراك السلمي (2019-2020) للأجيال القادمة</p>
-            <div class="copyright">
-                © <span id="currentYear">2023</span> أرشيف الحراك الشعبي الجزائري. جميع الحقوق محفوظة.<br>
-                المحتوى متاح للاستخدام غير التجاري مع الإشارة إلى المصدر.
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© <span id="currentYear">2024</span> الأرشيف الوطني للحراك الشعبي الجزائري</p>
+                    <p>المحتوى متاح للاستخدام الأكاديمي وغير التجاري مع الإشارة للمصدر</p>
+                    <p style="margin-top:15px;font-size:0.85rem"><strong>إخلاء المسؤولية:</strong> أرشيف توثيقي أكاديمي مستقل. لا يمثل موقفاً سياسياً. الهدف التوثيق العلمي للذاكرة الجماعية.</p>
+                </div>
             </div>
         </div>
     </footer>
